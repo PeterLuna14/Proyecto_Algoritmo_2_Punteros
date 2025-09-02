@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Invitados - Dos Punteros</title>
+</head>
+<body>
+  <h1>Algoritmo de los Dos Punteros</h1>
+  <p>Abre la consola (F12 → Consola) para ver el resultado.</p>
+
+  <script>
+    const invitados = ["Ana", "Carlos", "Cecilia", "Daniel", "Diana", "Eduardo"];
+
+    function encontrarPareja(arr) {
+        let inicio = 0;
+        let siguiente = 1;
+
+        while (siguiente < arr.length) {
+            const inicialA = arr[inicio] && arr[inicio][0] ? arr[inicio][0].toLowerCase() : "";
+            const inicialB = arr[siguiente] && arr[siguiente][0] ? arr[siguiente][0].toLowerCase() : "";
+
+            if (inicialA === inicialB && inicialA !== "") {
+                return [arr[inicio], arr[siguiente]];
+            }
+
+            inicio++;
+            siguiente++;
+        }
+
+        return null;
+    }
+
+    console.log(encontrarPareja(invitados).join(", "));
+  </script>
+</body>
+</html>
